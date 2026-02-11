@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Promise Day</title>
+
+<style>
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:linear-gradient(to bottom,#2b0f24,#4a1f2f);
+  color:#f8f4ef;
+  overflow-x:hidden;
+  text-align:center;
+}
+
+.section{
+  display:none;
+  padding:40px 20px;
+  min-height:100vh;
+}
+
+.active{
+  display:block;
+}
+
+button{
+  padding:12px 25px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  font-size:15px;
+  margin-top:20px;
+  background:#ff8fb1;
+  color:white;
+  transition:0.3s;
+}
+
+button:hover{
+  box-shadow:0 0 15px #f4c96b;
+}
+
+h1{
+  color:#f4c96b;
+  font-style:italic;
+  font-size:26px;
+}
+
+.sub{
+  color:#ffc1d6;
+  margin-top:10px;
+  font-style:italic;
+}
+
+.card{
+  margin:40px auto;
+  padding:25px;
+  border-radius:25px;
+  border:1px solid #e6b65c;
+  background:rgba(255,200,220,0.08);
+  width:85%;
+  max-width:450px;
+  font-style:italic;
+}
+
+.scroll{
+  display:flex;
+  overflow-x:auto;
+  scroll-snap-type:x mandatory;
+}
+
+.promise{
+  flex:0 0 90%;
+  scroll-snap-align:center;
+  margin:20px;
+  padding:25px;
+  border-radius:25px;
+  border:1px solid #e6b65c;
+  background:rgba(255,200,220,0.08);
+  font-style:italic;
+  min-height:150px;
+}
+
+.final-card{
+  background:#fff6e9;
+  color:#2b0f24;
+  padding:30px;
+  border-radius:25px;
+  max-width:600px;
+  margin:40px auto;
+  text-align:left;
+  font-style:italic;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SECTION 1 -->
+<div class="section active" id="intro">
+  <h1>Happy Promise Day Hetsi</h1>
+  <div class="sub">Hey cutieeee… listen…</div>
+
+  <div class="card">
+    Not big promises.<br>
+    Just real ones.
+  </div>
+
+  <button onclick="showPromises()">My Promises</button>
+</div>
+
+
+<!-- SECTION 2 -->
+<div class="section" id="promisesSection">
+  <div class="scroll" id="promiseContainer"></div>
+  <button onclick="showQuestion()">small little surprise…</button>
+</div>
+
+
+<!-- SECTION 3 -->
+<div class="section" id="questionSection">
+  <h2 style="color:#f4c96b;">Which two promises matter to you the most?</h2>
+  <div id="choices"></div>
+  <button onclick="showSelected()">Confirm</button>
+  <div id="selectedResult"></div>
+  <button onclick="showFinal()">Tap for more</button>
+</div>
+
+
+<!-- SECTION 4 -->
+<div class="section" id="finalSection">
+  <div class="final-card" id="finalText"></div>
+</div>
+
+
+<script>
+
+const promises = [
+"I promise to love you in the way I now and always, forever.",
+"My heart will always remain like sixteen, seventeen year old boy for you.",
+"Every time we talk, we chat, I will always make that moment happy and smiling for you.",
+"I will never talk to you in a rude way or in disrespectful or in high voice.",
+"I will be honest with you, sharing everything, every little talk with you.",
+"I will never hurt you or never make you sad.",
+"I will never fight with you in any situation always. I will say sorry.",
+"I give you control of myself. If you ask me to do something, I will do it sincerely. If you ask me to stop, I will stop without ego. Your comfort will always matter more than my pride.",
+"I will be the person who you can trust and will listen to you in every situation and always stand with you.",
+"Every day, every small moment, I will try to do little things — write lines, special and small gift for you so you can smile.",
+"When you wake up, I will wake up and when you sleep, I will sleep and motivate you in everything, in your studies and in every work.",
+"Whenever I do something wrong, you can angry, you can give punishment, explaim me in way you want.",
+"Every day, every time, every moment, I will give my full efforts forever which will make you happy and make you smile and you will feel special and valuable."
+];
+
+let selected=[];
+
+function showPromises(){
+  document.getElementById("intro").classList.remove("active");
+  document.getElementById("promisesSection").classList.add("active");
+
+  const container=document.getElementById("promiseContainer");
+  container.innerHTML="";
+  promises.forEach(p=>{
+    let div=document.createElement("div");
+    div.className="promise";
+    container.appendChild(div);
+    typeWriter(div,p);
+  });
+}
+
+function typeWriter(element,text){
+  let i=0;
+  function typing(){
+    if(i<text.length){
+      element.innerHTML+=text.charAt(i);
+      i++;
+      setTimeout(typing,20);
+    }
+  }
+  typing();
+}
+
+function showQuestion(){
+  document.getElementById("promisesSection").classList.remove("active");
+  document.getElementById("questionSection").classList.add("active");
+
+  const choicesDiv=document.getElementById("choices");
+  choicesDiv.innerHTML="";
+  promises.forEach((p,i)=>{
+    let btn=document.createElement("button");
+    btn.innerText="Promise "+(i+1);
+    btn.onclick=()=>{
+      if(selected.length<2){
+        selected.push(p);
+        btn.style.background="#f4c96b";
+      }
+    }
+    choicesDiv.appendChild(btn);
+  });
+}
+
+function showSelected(){
+  const result=document.getElementById("selectedResult");
+  result.innerHTML="";
+  selected.forEach(p=>{
+    let div=document.createElement("div");
+    div.style.marginTop="20px";
+    result.appendChild(div);
+    typeWriter(div,p);
+  });
+}
+
+function showFinal(){
+  document.getElementById("questionSection").classList.remove("active");
+  document.getElementById("finalSection").classList.add("active");
+
+  const finalMessage=
+`Dear pyaari sakhi,
+
+Because loving you isn’t a one-day promise.
+It’s an everyday choice.
+
+And I choose you —
+always and forever —
+my favorite person,
+
+to make you smile,
+to prioritize you,
+to make you happy,
+and to support you in everything.`;
+
+  typeWriter(document.getElementById("finalText"),finalMessage);
+}
+
+</script>
+
+</body>
+</html>
